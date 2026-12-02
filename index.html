@@ -133,6 +133,20 @@
       display: block;
     }
 
+    /* GUIDA RAPIDA IN APERTURA SCHEDA */
+    .helper-banner {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      border-left: 2px solid var(--border-strong);
+      padding: 2px 0 2px 12px;
+      margin-bottom: 20px;
+    }
+
+    .helper-banner strong {
+      color: var(--text-main);
+    }
+
     /* BARRA STRUMENTI */
     .toolbar {
       display: flex;
@@ -168,7 +182,7 @@
       color: var(--cyan);
       border: 1px solid var(--cyan);
       border-radius: 0;
-      padding: 7px 14px;
+      padding: 8px 15px;
       font-family: 'Montserrat', sans-serif;
       font-size: 12px;
       font-weight: 700;
@@ -571,7 +585,7 @@
   <!-- INTESTAZIONE E STATO -->
   <div class="top-bar">
     <header>
-      <span class="site-title">DECODER</span> — Analisi Spettrale &amp; Sintesi Acustica
+      <span class="site-title">DECODER</span> — Trasforma i Suoni in Immagini e le Immagini in Suoni
     </header>
     <div class="status-avviso" id="globalStatusText">Stato: Inattivo</div>
   </div>
@@ -579,15 +593,15 @@
   <!-- NAVIGAZIONE E PROFILO BANDA CONDIVISO -->
   <nav>
     <div class="nav-links">
-      <a class="attivo" data-tab="rxPanel">Decodifica (Spettrogramma)</a>
-      <a data-tab="txPanel">Codifica (Testo, Immagini, Disegno)</a>
-      <a data-tab="cptedPanel">CPTED Detection</a>
+      <a class="attivo" data-tab="rxPanel">Leggi i Suoni (Spettrogramma)</a>
+      <a data-tab="txPanel">Crea un Suono (Testo, Immagini, Disegno)</a>
+      <a data-tab="cptedPanel">Rileva Suoni Nascosti (CPTED)</a>
     </div>
 
-    <label class="control-inline" id="sharedBandWrapper">Banda spettrale:
+    <label class="control-inline" id="sharedBandWrapper" title="Scegli l'intervallo tra suoni gravi (in basso) e acuti (in alto)">Intervallo suoni:
       <select id="bandProfileSelect">
-        <option value="ambientWide" selected>Estesa (80 Hz – 8.0 kHz)</option>
-        <option value="full65">Spettro Completo (120 Hz – 6.5 kHz)</option>
+        <option value="full65" selected>Spettro Completo (120 Hz – 6.5 kHz • Consigliato)</option>
+        <option value="ambientWide">Estesa Ambiente (80 Hz – 8.0 kHz)</option>
         <option value="ultraWide">Ultra Estesa (60 Hz – 10.5 kHz)</option>
         <option value="compact">Compatta (180 Hz – 4.2 kHz)</option>
       </select>
@@ -598,47 +612,51 @@
 
     <!-- ==================== 1. DECODIFICA (SPETTROGRAMMA LIVE) ==================== -->
     <section class="panel active" id="rxPanel">
-      <div class="toolbar">
-        <button class="btn-action" id="rxToggleBtn">Attiva spettrogramma</button>
-        <button class="btn-link" id="rxFreezeBtn">Congela</button>
-        <button class="btn-link" id="rxSnapshotBtn">Salva immagine</button>
-        <button class="btn-link" id="rxClearBtn">Pulisci</button>
+      <div class="helper-banner">
+        <strong>Come funziona:</strong> attiva il microfono per vedere i suoni scorrere sullo schermo. In basso appaiono i suoni gravi, in alto quelli acuti: eventuali scritte o disegni nascosti nell'audio diventeranno visibili sul tracciato.
+      </div>
 
-        <label class="control-inline">Soglia:
-          <input type="range" id="minDbInput" min="-120" max="-45" value="-102">
-          <span id="minDbVal">-102 dB</span>
+      <div class="toolbar">
+        <button class="btn-action" id="rxToggleBtn">Attiva microfono</button>
+        <button class="btn-link" id="rxFreezeBtn" title="Blocca l'immagine sullo schermo per leggerla con calma">Metti in pausa immagine</button>
+        <button class="btn-link" id="rxSnapshotBtn" title="Scarica una foto dello spettrogramma attuale">Salva foto</button>
+        <button class="btn-link" id="rxClearBtn" title="Cancella il tracciato sullo schermo">Pulisci schermo</button>
+
+        <label class="control-inline" title="Regola quanto devono essere forti i suoni per apparire colorati">Sensibilità:
+          <input type="range" id="minDbInput" min="-120" max="-45" value="-110">
+          <span id="minDbVal">-110 dB</span>
         </label>
 
-        <label class="control-inline">Contrasto:
+        <label class="control-inline" title="Aumenta o riduce il distacco tra il fondo scuro e il tracciato luminoso">Nitidezza:
           <input type="range" id="contrastInput" min="25" max="85" value="44">
           <span id="contrastVal">44 dB</span>
         </label>
 
-        <label class="control-inline">FFT:
+        <label class="control-inline" title="Definizione verticale delle linee (4096 è ideale per leggere scritte)">Dettaglio (FFT):
           <select id="fftSelect">
-            <option value="4096">4096</option>
-            <option value="8192" selected>8192 (Consigliata)</option>
-            <option value="16384">16384</option>
+            <option value="4096" selected>4096 (Nitido — Consigliato)</option>
+            <option value="8192">8192 (Alta definizione)</option>
+            <option value="16384">16384 (Dettaglio massimo)</option>
           </select>
         </label>
 
-        <label class="control-inline">Scorrimento:
+        <label class="control-inline" title="Velocità con cui il tracciato scorre da destra verso sinistra">Velocità:
           <select id="speedSelect">
-            <option value="2">2 px</option>
-            <option value="3" selected>3 px</option>
-            <option value="4">4 px</option>
+            <option value="2">2x (Lento)</option>
+            <option value="3">3x (Medio)</option>
+            <option value="4" selected>4x (Veloce — Consigliato)</option>
           </select>
         </label>
 
-        <label class="control-inline">Palette:
+        <label class="control-inline" title="Scegli i colori con cui visualizzare l'intensità del suono">Colori:
           <select id="paletteSelect">
-            <option value="inferno" selected>Inferno</option>
-            <option value="mono">Monocromo HD</option>
+            <option value="inferno" selected>Inferno (Caldo)</option>
+            <option value="mono">Bianco e Nero</option>
             <option value="cyber">Ciano</option>
           </select>
         </label>
 
-        <span class="readout-text" id="rxReadout">Premi «Attiva spettrogramma» per iniziare</span>
+        <span class="readout-text" id="rxReadout">Premi «Attiva microfono» per iniziare</span>
       </div>
 
       <div class="viewport" id="rxWrapper">
@@ -647,38 +665,42 @@
       </div>
 
       <div class="nota-footer">
-        <span>Risoluzione <strong>FFT 8192</strong> con scorrimento temporale costante e scala lineare sincronizzata con la codifica.</span>
-        <span class="nota-sottolineata">Usa «Congela» per fermare il flusso e «Salva immagine» per scaricare il fotogramma</span>
+        <span>In basso vedi i <strong>suoni gravi</strong>, in alto i <strong>suoni acuti</strong>. Più il colore è chiaro e acceso, più il suono è forte.</span>
+        <span class="nota-sottolineata">Tocca o passa il dito sul grafico per leggere l'altezza e il volume di ogni punto</span>
       </div>
     </section>
 
     <!-- ==================== 2. CODIFICA (TESTO, IMMAGINI, DISEGNO) ==================== -->
     <section class="panel" id="txPanel">
+      <div class="helper-banner">
+        <strong>Come funziona:</strong> scrivi un testo, carica un'immagine oppure disegna a mano libera nel riquadro nero. Premi <strong>«Ascolta suono»</strong> per riprodurre il segnale audio corrispondente o scaricalo in formato <strong>.WAV</strong>.
+      </div>
+
       <div class="encoder-inputs">
         <div class="input-block">
-          <span class="section-label">1. Testo (usa « / » per andare a capo)</span>
+          <span class="section-label">1. Scrivi un testo (usa « / » per andare a capo)</span>
           <div class="input-row">
-            <input type="text" id="textInput" maxlength="60" value="" aria-label="Testo da codificare">
-            <select id="textAlignSelect">
+            <input type="text" id="textInput" maxlength="60" value="" aria-label="Testo da trasformare in suono">
+            <select id="textAlignSelect" title="Allineamento del testo nella tela">
               <option value="center" selected>Centrato</option>
-              <option value="left">Allineato a sinistra</option>
+              <option value="left">A sinistra</option>
             </select>
-            <button class="btn-link" id="renderTextBtn">Genera testo</button>
+            <button class="btn-link" id="renderTextBtn">Inserisci testo</button>
           </div>
         </div>
 
         <div class="input-block">
-          <span class="section-label">2. Immagine (PNG, JPG, SVG)</span>
+          <span class="section-label">2. Oppure carica un'immagine (PNG, JPG, SVG)</span>
           <div class="input-row">
-            <label for="imageFileInput" class="btn-link" style="cursor:pointer;">Scegli file immagine</label>
+            <label for="imageFileInput" class="btn-link" style="cursor:pointer;">Scegli immagine</label>
             <input type="file" id="imageFileInput" accept="image/*">
-            <span id="fileNameLabel" style="font-size:11.5px; color:var(--text-muted);">Nessun file selezionato</span>
+            <span id="fileNameLabel" style="font-size:11.5px; color:var(--text-muted);">Nessun file scelto</span>
           </div>
         </div>
       </div>
 
       <div class="toolbar-sub">
-        <span class="section-label">3. Disegno &amp; Resa:</span>
+        <span class="section-label">3. Disegna a mano &amp; Regola aspetto:</span>
 
         <label class="control-inline">Strumento:
           <select id="brushToolSelect">
@@ -687,54 +709,54 @@
           </select>
         </label>
 
-        <label class="control-inline">Tratto:
+        <label class="control-inline">Spessore:
           <input type="range" id="brushSizeInput" min="2" max="28" value="6">
           <strong id="brushSizeVal">6 px</strong>
         </label>
 
-        <button class="btn-link danger-link" id="clearMatrixBtn">Cancella tela</button>
+        <button class="btn-link danger-link" id="clearMatrixBtn">Cancella tutto</button>
 
-        <label class="control-inline">Resa:
+        <label class="control-inline" title="Tratti netti per testi e loghi, sfumature per fotografie">Stile:
           <select id="imgModeSelect">
-            <option value="threshold" selected>Alto contrasto</option>
-            <option value="grayscale">Scala di grigi</option>
+            <option value="threshold" selected>Tratti netti (Ideale per testi)</option>
+            <option value="grayscale">Sfumature (Ideale per foto)</option>
           </select>
         </label>
 
-        <label class="control-inline">Contrasto:
+        <label class="control-inline" title="Regola quali parti dell'immagine trasformare in suono">Contrasto:
           <input type="range" id="imgContrastInput" min="50" max="240" value="140">
         </label>
 
-        <label class="control-inline">
-          <input type="checkbox" id="invertCheck"> Inverti
+        <label class="control-inline" title="Scambia il bianco con il nero">
+          <input type="checkbox" id="invertCheck"> Inverti colori
         </label>
 
-        <label class="control-inline">
-          <input type="checkbox" id="deviceEqCheck" checked> Equalizzazione acustica
+        <label class="control-inline" title="Rende il suono più equilibrato e piacevole sugli altoparlanti">
+          <input type="checkbox" id="deviceEqCheck" checked> Bilanciamento audio
         </label>
       </div>
 
       <div class="toolbar">
-        <button class="btn-action tx-mode" id="txPlayBtn">Anteprima audio</button>
-        <button class="btn-link" id="txExportBtn">Esporta .WAV (48 kHz)</button>
+        <button class="btn-action tx-mode" id="txPlayBtn">Ascolta suono</button>
+        <button class="btn-link" id="txExportBtn">Scarica file audio (.WAV)</button>
 
-        <label class="control-inline">Durata scansione:
+        <label class="control-inline" title="Quanto dura la riproduzione da sinistra a destra">Durata suono:
           <select id="durationSelect">
-            <option value="4">4 sec</option>
-            <option value="6" selected>6 sec</option>
-            <option value="9">9 sec</option>
-            <option value="12">12 sec</option>
+            <option value="4">4 secondi</option>
+            <option value="6" selected>6 secondi</option>
+            <option value="9">9 secondi</option>
+            <option value="12">12 secondi</option>
           </select>
         </label>
 
-        <label class="control-inline">Densità bande:
+        <label class="control-inline" title="Numero di frequenze usate per disegnare l'immagine">Qualità suono:
           <select id="bandsSelect">
-            <option value="180" selected>180 bande</option>
-            <option value="240">240 bande</option>
+            <option value="180" selected>Standard (Testi nitidi)</option>
+            <option value="240">Alta (Immagini dettagliate)</option>
           </select>
         </label>
 
-        <span class="readout-text" id="txStatusText">Matrice 800×400 pronta</span>
+        <span class="readout-text" id="txStatusText">Disegna nel riquadro o inserisci un testo</span>
       </div>
 
       <div class="viewport preview-viewport" id="txWrapper">
@@ -743,69 +765,73 @@
       </div>
 
       <div class="nota-footer">
-        <span>Disegna direttamente sulla tela spettrale oppure inserisci testo e immagini; l'asse verticale corrisponde alle frequenze selezionate.</span>
-        <span class="nota-sottolineata">Scala lineare 1:1 — Nessuna deformazione geometrica</span>
+        <span>Il suono viene letto <strong>da sinistra verso destra</strong>: le parti disegnate in alto suonano acute, quelle in basso suonano gravi.</span>
+        <span class="nota-sottolineata">Tocca o trascina il cursore nel riquadro per disegnare direttamente</span>
       </div>
     </section>
 
     <!-- ==================== 3. CPTED DETECTION (ALTA RISOLUZIONE) ==================== -->
     <section class="panel" id="cptedPanel">
-      <div class="toolbar">
-        <button class="btn-action" id="cptedToggleBtn">Avvia scansione CPTED</button>
-        <button class="btn-link" id="cptedFreezeBtn">Congela</button>
-        <button class="btn-link" id="cptedResetPeaksBtn">Azzera picchi</button>
-        <button class="btn-link" id="cptedSnapshotBtn">Salva spettrogramma</button>
+      <div class="helper-banner">
+        <strong>Come funziona:</strong> questa modalità controlla le frequenze molto acute (spesso poco udibili o ai limiti dell'udito umano) per individuare eventuali emettitori sonori fissi o pulsati nell'ambiente e misurarne l'intensità.
+      </div>
 
-        <label class="control-inline">Gamma analisi:
+      <div class="toolbar">
+        <button class="btn-action" id="cptedToggleBtn">Avvia controllo</button>
+        <button class="btn-link" id="cptedFreezeBtn">Metti in pausa</button>
+        <button class="btn-link" id="cptedResetPeaksBtn">Azzera massimi</button>
+        <button class="btn-link" id="cptedSnapshotBtn">Salva foto</button>
+
+        <label class="control-inline">Fascia controllata:
           <select id="cptedRangeSelect">
-            <option value="cptedFull" selected>Banda CPTED Completa (6.0 – 22.0 kHz)</option>
-            <option value="cptedUltra">Zoom Alta Frequenza / Ultrasuoni (14.0 – 22.0 kHz)</option>
-            <option value="cptedWide">Spettro Esteso (1.0 – 22.0 kHz)</option>
+            <option value="cptedFull" selected>Completa (6.0 – 22.0 kHz)</option>
+            <option value="cptedUltra">Solo acuti estremi (14.0 – 22.0 kHz)</option>
+            <option value="cptedWide">Estesa (1.0 – 22.0 kHz)</option>
           </select>
         </label>
 
-        <label class="control-inline">Soglia:
+        <label class="control-inline">Sensibilità:
           <input type="range" id="cptedMinDbInput" min="-125" max="-50" value="-108">
           <span id="cptedMinDbVal">-108 dB</span>
         </label>
 
-        <label class="control-inline">Contrasto:
+        <label class="control-inline">Nitidezza:
           <input type="range" id="cptedContrastInput" min="25" max="85" value="48">
           <span id="cptedContrastVal">48 dB</span>
         </label>
 
-        <label class="control-inline">Offset SPL:
+        <label class="control-inline" title="Valore di riferimento per stimare i decibel ambientali">Calibrazione dB:
           <input type="number" id="cptedSplOffsetInput" min="70" max="135" value="105">
           <span>dB</span>
         </label>
 
-        <span class="readout-text" id="cptedReadout">Premi «Avvia scansione CPTED» per analizzare lo spettro</span>
+        <span class="readout-text" id="cptedReadout">Premi «Avvia controllo» per analizzare l'ambiente</span>
       </div>
 
       <!-- TELEMETRIA SINTETICA RILEVAMENTO -->
       <div class="cpted-summary-bar">
         <div class="telemetry-cell" id="cptedPeakCard">
-          <span class="telemetry-label">Portante Dominante Rilevata</span>
-          <span class="telemetry-value" id="cptedDominantFreq">— Hz</span>
-          <span class="telemetry-sub" id="cptedDominantSub">In attesa di segnale</span>
+          <span class="telemetry-label">Segnale Fisso Rilevato</span>
+          <span class="telemetry-value" id="cptedDominantFreq">Nessuno</span>
+          <span class="telemetry-sub" id="cptedDominantSub">In attesa di avvio</span>
         </div>
 
         <div class="telemetry-cell" id="cptedDbCard">
-          <span class="telemetry-label">Livello Picco (dBFS / Stima SPL)</span>
+          <span class="telemetry-label">Intensità del Segnale</span>
           <span class="telemetry-value" id="cptedDominantDb">— dBFS</span>
-          <span class="telemetry-sub" id="cptedDominantSpl">Stima SPL: — dB</span>
+          <span class="telemetry-sub" id="cptedDominantSpl">Volume stimato: — dB</span>
         </div>
 
         <div class="telemetry-cell" id="cptedSnrCard">
-          <span class="telemetry-label">Prominenza Tonale (SNR)</span>
+          <span class="telemetry-label">Chiarezza sul Rumore</span>
           <span class="telemetry-value" id="cptedDominantSnr">— dB</span>
-          <span class="telemetry-sub" id="cptedModulationText">Regime: Nessuna portante</span>
+          <span class="telemetry-sub" id="cptedModulationText">Andamento: Quiete</span>
         </div>
 
         <div class="telemetry-cell">
-          <span class="telemetry-label">Campionamento Hardware</span>
-          <span class="telemetry-value" id="cptedHardwareRate">48.0 kHz (FFT 16384)</span>
-          <span class="telemetry-sub" id="cptedBinRes">Risoluzione: 2.93 Hz / banda</span>
+          <span class="telemetry-label">Precisione Microfono</span>
+          <span class="telemetry-value" id="cptedHardwareRate">48.0 kHz (Alta)</span>
+          <span class="telemetry-sub" id="cptedBinRes">Passo analisi: 2.93 Hz</span>
         </div>
       </div>
 
@@ -820,13 +846,13 @@
         <table class="cpted-table">
           <thead>
             <tr>
-              <th>Sotto-banda CPTED</th>
+              <th>Fascia Sonora</th>
               <th>Intervallo</th>
-              <th>Frequenza Picco</th>
-              <th>Livello Attuale</th>
-              <th>Stima dB SPL</th>
+              <th>Frequenza Rilevata</th>
+              <th>Intensità Attuale</th>
+              <th>Volume Stimato</th>
               <th>Picco Massimo</th>
-              <th>Prominenza (SNR)</th>
+              <th>Chiarezza</th>
               <th>Stato</th>
             </tr>
           </thead>
@@ -835,28 +861,28 @@
       </div>
 
       <div class="nota-footer">
-        <span>Analisi a banda stretta <strong>FFT 16384</strong> progettata per isolare portanti continue o pulsate da <strong>6 kHz</strong> fino al limite ultrasonico della capsula mobile (<strong>22 kHz</strong>).</span>
-        <span class="nota-sottolineata">Tocca o sposta il cursore sullo spettrogramma per leggere Hz e dB puntuali</span>
+        <span>Un segnale elettronico fisso appare come una <strong>linea orizzontale dritta e sottile</strong>, a differenza dei rumori ambientali che appaiono come macchie irregolari.</span>
+        <span class="nota-sottolineata">Tocca o passa il cursore sul grafico per leggere frequenza e volume puntuali</span>
       </div>
     </section>
 
   </main>
 
   <footer>
-    Elaborazione locale nel browser — Nessun dato audio o immagine inviato a server esterni.
+    Elaborazione locale nel browser — Nessun dato audio o immagine viene inviato a server esterni.
   </footer>
 
   <script>
   (() => {
     /* ==================== PROFILI BANDA (DECODIFICA & CODIFICA) ==================== */
     const PROFILES = {
-      ambientWide: { min: 80,  max: 8000,  label: 'Estesa' },
       full65:      { min: 120, max: 6500,  label: 'Spettro Completo' },
+      ambientWide: { min: 80,  max: 8000,  label: 'Estesa Ambiente' },
       ultraWide:   { min: 60,  max: 10500, label: 'Ultra Estesa' },
       compact:     { min: 180, max: 4200,  label: 'Compatta' }
     };
 
-    let currentProfile = PROFILES.ambientWide;
+    let currentProfile = PROFILES.full65;
 
     function yToFreq(y, height) {
       const normY = 1 - (y / Math.max(1, height - 1));
@@ -1135,13 +1161,13 @@
 
     function updateGlobalStatus() {
       if (activePlayback) {
-        globalStatusText.textContent = 'Stato: Riproduzione anteprima';
+        globalStatusText.textContent = 'Stato: Suono in riproduzione';
         globalStatusText.className = 'status-avviso tx-active';
       } else if (cptedAnalyser) {
-        globalStatusText.textContent = cptedFrozen ? 'Stato: CPTED congelato' : 'Stato: Scansione CPTED attiva';
+        globalStatusText.textContent = cptedFrozen ? 'Stato: Controllo in pausa' : 'Stato: Controllo attivo';
         globalStatusText.className = 'status-avviso cpted-active';
       } else if (rxAnalyser) {
-        globalStatusText.textContent = rxFrozen ? 'Stato: Fotogramma congelato' : 'Stato: Ascolto in diretta';
+        globalStatusText.textContent = rxFrozen ? 'Stato: Immagine in pausa' : 'Stato: Microfono attivo';
         globalStatusText.className = 'status-avviso rx-active';
       } else {
         globalStatusText.textContent = 'Stato: Inattivo';
@@ -1157,7 +1183,7 @@
       }
       activePlayback = null;
 
-      txPlayBtn.textContent = 'Anteprima audio';
+      txPlayBtn.textContent = 'Ascolta suono';
       txPlayBtn.classList.remove('is-stop');
 
       drawTxGrid(null, null);
@@ -1190,7 +1216,7 @@
     let scrollAccumulator = 0;
 
     function showRxError(msg) {
-      globalStatusText.textContent = 'Stato: Errore microfono';
+      globalStatusText.textContent = 'Stato: Microfono non disponibile';
       globalStatusText.className = 'status-avviso is-error';
       rxReadout.textContent = msg;
       rxReadout.classList.add('error-msg');
@@ -1336,8 +1362,8 @@
 
       frameCounter++;
       if (!isHoveringRx && frameCounter % 12 === 0) {
-        const peakLabel = Number.isFinite(peakDb) && peakDb > -150 ? `${peakDb.toFixed(1)} dB` : 'silenzio';
-        rxReadout.textContent = `Segnale attivo — Picco: ${peakLabel}`;
+        const peakLabel = Number.isFinite(peakDb) && peakDb > -150 ? `${peakDb.toFixed(0)} dB` : 'silenzio';
+        rxReadout.textContent = `Ascolto attivo — Volume massimo: ${peakLabel}`;
       }
     }
 
@@ -1345,11 +1371,11 @@
       if (cptedAnalyser || cptedAudioCtx) stopCpted();
 
       rxReadout.classList.remove('error-msg');
-      rxReadout.textContent = 'Richiesta accesso microfono...';
+      rxReadout.textContent = 'Connessione al microfono...';
 
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) {
-        showRxError('Web Audio API non supportata da questo browser.');
+        showRxError('Il browser non supporta l’acquisizione audio.');
         return;
       }
 
@@ -1357,12 +1383,12 @@
         rxAudioCtx = new AudioCtx();
         if (rxAudioCtx.state === 'suspended') await rxAudioCtx.resume();
       } catch (e) {
-        showRxError('Impossibile avviare il motore audio: ' + e.message);
+        showRxError('Impossibile avviare il microfono: ' + e.message);
         return;
       }
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showRxError('Microfono bloccato: apri la pagina su HTTPS o localhost.');
+        showRxError('Microfono bloccato: apri la pagina tramite connessione sicura HTTPS.');
         rxAudioCtx.close().catch(() => {});
         rxAudioCtx = null;
         return;
@@ -1399,10 +1425,10 @@
         lastRxFrameTime = performance.now();
         scrollAccumulator = 0;
         rxFreezeBtn.classList.remove('active-state');
-        rxFreezeBtn.textContent = 'Congela';
-        rxToggleBtn.textContent = 'Ferma spettrogramma';
+        rxFreezeBtn.textContent = 'Metti in pausa immagine';
+        rxToggleBtn.textContent = 'Spegni microfono';
         rxToggleBtn.classList.add('is-stop');
-        rxReadout.textContent = `In ascolto (${rxAudioCtx.sampleRate} Hz)`;
+        rxReadout.textContent = 'Microfono in ascolto';
         updateGlobalStatus();
 
         rxRenderLoop(lastRxFrameTime);
@@ -1412,7 +1438,7 @@
           rxAudioCtx = null;
         }
         rxAnalyser = null;
-        showRxError(`Permesso negato o microfono assente (${err.name || err.message})`);
+        showRxError('Permesso microfono negato o dispositivo non trovato');
       }
     }
 
@@ -1423,10 +1449,10 @@
       rxStream = null;
       rxAnalyser = null;
       rxAudioCtx = null;
-      rxToggleBtn.textContent = 'Attiva spettrogramma';
+      rxToggleBtn.textContent = 'Attiva microfono';
       rxToggleBtn.classList.remove('is-stop');
       rxReadout.classList.remove('error-msg');
-      rxReadout.textContent = 'Spettrogramma in pausa';
+      rxReadout.textContent = 'Microfono spento';
       updateGlobalStatus();
     }
 
@@ -1439,14 +1465,14 @@
       if (!rxAnalyser) return;
       rxFrozen = !rxFrozen;
       rxFreezeBtn.classList.toggle('active-state', rxFrozen);
-      rxFreezeBtn.textContent = rxFrozen ? 'Riprendi' : 'Congela';
-      rxReadout.textContent = rxFrozen ? 'Fotogramma congelato' : 'In ascolto attivo';
+      rxFreezeBtn.textContent = rxFrozen ? 'Riprendi scorrimento' : 'Metti in pausa immagine';
+      rxReadout.textContent = rxFrozen ? 'Immagine bloccata sullo schermo' : 'Ascolto attivo';
       updateGlobalStatus();
     });
 
     rxSnapshotBtn.addEventListener('click', () => {
       const link = document.createElement('a');
-      link.download = `decoder-cattura-${Date.now()}.png`;
+      link.download = `decoder-spettrogramma-${Date.now()}.png`;
       link.href = specCanvas.toDataURL('image/png');
       link.click();
     });
@@ -1461,7 +1487,7 @@
       const freq = yToFreq(y, overlayCanvas.height);
       const db = lastColumnDb ? lastColumnDb[y] : -120;
       const fLabel = freq >= 1000 ? `${(freq / 1000).toFixed(2)} kHz` : `${Math.round(freq)} Hz`;
-      rxReadout.textContent = `${fLabel} | ${db.toFixed(1)} dB`;
+      rxReadout.textContent = `Altezza: ${fLabel} • Intensità: ${db.toFixed(1)} dB`;
       drawRxGrid(x, y);
     }
 
@@ -1676,8 +1702,8 @@
     clearMatrixBtn.addEventListener('click', () => {
       stopTxPlayback();
       clearTxMatrix();
-      fileNameLabel.textContent = 'Nessun file selezionato';
-      txStatusText.textContent = 'Tela pulita';
+      fileNameLabel.textContent = 'Nessun file scelto';
+      txStatusText.textContent = 'Riquadro pulito';
     });
 
     txWrapper.addEventListener('pointerdown', (e) => {
@@ -1689,7 +1715,7 @@
       lastDrawPt = pt;
       hoverBrushPt = pt;
       paintStroke(pt, pt);
-      txStatusText.textContent = 'Disegno su matrice attivo';
+      txStatusText.textContent = 'Disegno in corso — Premi «Ascolta suono» per sentirlo';
     });
 
     txWrapper.addEventListener('pointermove', (e) => {
@@ -1701,7 +1727,7 @@
       } else {
         const freq = yToFreq(pt.y, matrixCanvas.height);
         const fLabel = freq >= 1000 ? `${(freq / 1000).toFixed(2)} kHz` : `${Math.round(freq)} Hz`;
-        txStatusText.textContent = `Cursore: ${fLabel}`;
+        txStatusText.textContent = `Nota cursore: ${fLabel}`;
         drawTxGrid(pt, null);
       }
     });
@@ -1773,13 +1799,13 @@
 
       imgModeSelect.value = 'threshold';
       processMatrix();
-      txStatusText.textContent = 'Testo codificato nella matrice';
+      txStatusText.textContent = 'Testo pronto — Premi «Ascolta suono» per riprodurlo';
     }
 
     renderTextBtn.addEventListener('click', () => {
       if (!textInput.value.trim()) {
         clearTxMatrix();
-        txStatusText.textContent = 'Inserisci un testo nella casella';
+        txStatusText.textContent = 'Scrivi prima un testo nella casella';
         return;
       }
       renderTextToSource(textInput.value);
@@ -1824,7 +1850,7 @@
           srcCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
           imgModeSelect.value = 'grayscale';
           processMatrix();
-          txStatusText.textContent = `Immagine «${file.name}» pronta`;
+          txStatusText.textContent = `Immagine «${file.name}» pronta — Premi «Ascolta suono»`;
         };
         img.src = ev.target.result;
       };
@@ -1841,7 +1867,7 @@
       const wasTx = Boolean(activePlayback);
       stopTxPlayback();
       if (wasTx) {
-        txStatusText.textContent = 'Anteprima interrotta';
+        txStatusText.textContent = 'Riproduzione fermata';
         return;
       }
 
@@ -1849,7 +1875,7 @@
       if (!sharedTxAudioCtx) sharedTxAudioCtx = new AudioCtx();
       if (sharedTxAudioCtx.state === 'suspended') await sharedTxAudioCtx.resume();
 
-      txStatusText.textContent = 'Sintesi in corso...';
+      txStatusText.textContent = 'Creazione suono in corso...';
 
       const duration = parseFloat(durationSelect.value);
       const imgData = matCtx.getImageData(0, 0, matrixCanvas.width, matrixCanvas.height);
@@ -1871,16 +1897,16 @@
       const startTime = sharedTxAudioCtx.currentTime;
       sourceNode.start(startTime);
 
-      txPlayBtn.textContent = 'Ferma anteprima';
+      txPlayBtn.textContent = 'Ferma suono';
       txPlayBtn.classList.add('is-stop');
-      txStatusText.textContent = 'Riproduzione in corso';
+      txStatusText.textContent = 'Riproduzione suono in corso...';
 
       activePlayback = { sourceNode, animId: null };
       updateGlobalStatus();
 
       sourceNode.onended = () => {
         stopTxPlayback();
-        txStatusText.textContent = 'Anteprima completata';
+        txStatusText.textContent = 'Riproduzione completata';
       };
 
       function animateScanner() {
@@ -1901,7 +1927,7 @@
     });
 
     txExportBtn.addEventListener('click', () => {
-      txStatusText.textContent = 'Generazione .WAV 48 kHz...';
+      txStatusText.textContent = 'Preparazione file audio...';
       const sampleRate = 48000;
       const duration = parseFloat(durationSelect.value);
       const imgData = matCtx.getImageData(0, 0, matrixCanvas.width, matrixCanvas.height);
@@ -1913,7 +1939,7 @@
         deviceEqCheck.checked
       );
       downloadFloat32AsWav(samples, sampleRate, `decoder-${bandProfileSelect.value}-${Date.now()}.wav`);
-      txStatusText.textContent = 'File .WAV esportato';
+      txStatusText.textContent = 'File audio .WAV scaricato';
     });
 
     /* ==================== MODULO 3: CPTED DETECTION (ALTA RISOLUZIONE) ==================== */
@@ -1949,11 +1975,11 @@
     const cptedBandsTbody = document.getElementById('cptedBandsTbody');
 
     const CPTED_SUBBANDS = [
-      { id: 'b8k',   name: 'Portante Udibile Alta',      min: 7500,  max: 8500,  maxDb: -160, maxFreq: 0 },
-      { id: 'b16k',  name: 'Alta Frequenza (Fascia A)',  min: 16000, max: 17200, maxDb: -160, maxFreq: 0 },
-      { id: 'b17k',  name: 'Dissuasore Direzionale',     min: 17200, max: 18200, maxDb: -160, maxFreq: 0 },
-      { id: 'b18k',  name: 'Alta Frequenza (Fascia B)',  min: 18200, max: 20000, maxDb: -160, maxFreq: 0 },
-      { id: 'b20k',  name: 'Soglia Ultrasonica Mobile',  min: 20000, max: 22000, maxDb: -160, maxFreq: 0 }
+      { id: 'b8k',   name: 'Acuto Udibile Fisso',          min: 7500,  max: 8500,  maxDb: -160, maxFreq: 0 },
+      { id: 'b16k',  name: 'Alta Frequenza (Fascia A)',    min: 16000, max: 17200, maxDb: -160, maxFreq: 0 },
+      { id: 'b17k',  name: 'Dissuasore Direzionale',       min: 17200, max: 18200, maxDb: -160, maxFreq: 0 },
+      { id: 'b18k',  name: 'Alta Frequenza (Fascia B)',    min: 18200, max: 20000, maxDb: -160, maxFreq: 0 },
+      { id: 'b20k',  name: 'Limite Ultrasuoni Smartphone', min: 20000, max: 22000, maxDb: -160, maxFreq: 0 }
     ];
 
     let isHoveringCpted = false;
@@ -1963,7 +1989,7 @@
     let lastCptedFrameTime = 0;
     let cptedScrollAcc = 0;
     let liveDetectedFreq = null;
-    const carrierPulseHistory = []; // Storico rilevamento per distinguere emissione continua vs pulsata
+    const carrierPulseHistory = [];
 
     function initCptedBandsTable() {
       cptedBandsTbody.innerHTML = CPTED_SUBBANDS.map(b => `
@@ -1985,7 +2011,7 @@
     initCptedBandsTable();
 
     function showCptedError(msg) {
-      globalStatusText.textContent = 'Stato: Errore microfono';
+      globalStatusText.textContent = 'Stato: Microfono non disponibile';
       globalStatusText.className = 'status-avviso is-error';
       cptedReadout.textContent = msg;
       cptedReadout.classList.add('error-msg');
@@ -2019,7 +2045,7 @@
       });
       carrierPulseHistory.length = 0;
       clearCptedWaterfall();
-      cptedReadout.textContent = 'Picchi memorizzati azzerati';
+      cptedReadout.textContent = 'Valori massimi azzerati';
     });
 
     function resizeCptedCanvases() {
@@ -2043,7 +2069,6 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       cptedOverCtx.clearRect(0, 0, w, h);
 
-      // Fasce di riferimento CPTED note (8 kHz, 16-18.5 kHz, 18.5-22 kHz)
       const refZones = [
         { f0: 7600,  f1: 8400,  color: 'rgba(245, 158, 11, 0.06)' },
         { f0: 16000, f1: 18500, color: 'rgba(239, 68, 68, 0.09)' },
@@ -2086,7 +2111,6 @@
         cptedOverCtx.fillText(label, padX + 5 * dpr, y);
       }
 
-      // Linea puntatore portante CPTED rilevata in tempo reale
       if (detectedFreq !== null && detectedFreq >= currentCptedRange.min && detectedFreq <= currentCptedRange.max) {
         const dy = Math.round(cptedFreqToY(detectedFreq, h)) + 0.5;
         cptedOverCtx.strokeStyle = 'rgba(239, 68, 68, 0.9)';
@@ -2098,7 +2122,7 @@
         cptedOverCtx.stroke();
         cptedOverCtx.setLineDash([]);
 
-        const tag = `PORTANTE ${(detectedFreq / 1000).toFixed(3)} kHz`;
+        const tag = `SEGNALE ${(detectedFreq / 1000).toFixed(3)} kHz`;
         const tagW = cptedOverCtx.measureText(tag).width + 14 * dpr;
         const boxH = 20 * dpr;
         cptedOverCtx.fillStyle = 'rgba(239, 68, 68, 0.92)';
@@ -2107,7 +2131,6 @@
         cptedOverCtx.fillText(tag, w - tagW - 3 * dpr, dy);
       }
 
-      // Mirino cursore / tocco
       if (cursorPt) {
         cptedOverCtx.strokeStyle = 'rgba(0, 240, 255, 0.8)';
         cptedOverCtx.lineWidth = 1;
@@ -2125,7 +2148,6 @@
       const binCount = freqData.length;
       const hzPerBin = nyquist / binCount;
 
-      // Analisi globale nell'intervallo CPTED selezionato
       const startBin = Math.max(5, Math.floor(currentCptedRange.min / hzPerBin));
       const endBin = Math.min(binCount - 6, Math.ceil(currentCptedRange.max / hzPerBin));
 
@@ -2137,7 +2159,6 @@
         const db = freqData[b];
         if (db <= minDb) continue;
 
-        // Stima del rumore di fondo locale attorno al bin (escludendo i 4 bin adiacenti al lobo)
         let floorSum = 0;
         let floorCount = 0;
         for (let offset = -36; offset <= 36; offset += 2) {
@@ -2151,7 +2172,6 @@
         const localFloor = floorCount > 0 ? (floorSum / floorCount) : minDb;
         const snr = db - localFloor;
 
-        // Priorità ai picchi tonali stretti (prominenza > 12 dB)
         if (snr > 12 && (db + snr * 0.45) > (bestPeakDb + bestSnr * 0.45)) {
           bestPeakDb = db;
           bestPeakBin = b;
@@ -2164,7 +2184,6 @@
       if (carrierPulseHistory.length > 90) carrierPulseHistory.shift();
 
       if (isCarrierDetected) {
-        // Interpolazione parabolica tra 3 bin per precisione sub-Hertz sulla frequenza
         const y0 = freqData[bestPeakBin - 1];
         const y1 = freqData[bestPeakBin];
         const y2 = freqData[bestPeakBin + 1];
@@ -2173,15 +2192,14 @@
         const exactFreq = (bestPeakBin + Math.max(-0.5, Math.min(0.5, delta))) * hzPerBin;
         const estSpl = bestPeakDb + splOffset;
 
-        // Classificazione continuità vs modulazione pulsata
         const activeRatio = carrierPulseHistory.reduce((a, b) => a + b, 0) / carrierPulseHistory.length;
         let transitions = 0;
         for (let i = 1; i < carrierPulseHistory.length; i++) {
           if (carrierPulseHistory[i] !== carrierPulseHistory[i - 1]) transitions++;
         }
         const regimeLabel = (activeRatio < 0.85 && transitions >= 3)
-          ? 'Regime: Emissione pulsata'
-          : 'Regime: Portante continua';
+          ? 'Andamento: Impulsi intermittenti'
+          : 'Andamento: Suono continuo fisso';
 
         liveDetectedFreq = exactFreq;
         cptedPeakCard.classList.add('is-alert');
@@ -2190,10 +2208,10 @@
 
         cptedDominantFreq.textContent = `${Math.round(exactFreq)} Hz (${(exactFreq / 1000).toFixed(2)} kHz)`;
         cptedDominantSub.textContent = exactFreq >= 16000
-          ? 'Fascia alta frequenza / ultrasuono'
-          : 'Fascia udibile direzionale';
+          ? 'Fascia acuta / ultrasuono'
+          : 'Fascia acuta udibile';
         cptedDominantDb.textContent = `${bestPeakDb.toFixed(1)} dBFS`;
-        cptedDominantSpl.textContent = `Stima SPL: ~${estSpl.toFixed(1)} dB`;
+        cptedDominantSpl.textContent = `Volume stimato: ~${estSpl.toFixed(1)} dB`;
         cptedDominantSnr.textContent = `+${bestSnr.toFixed(1)} dB`;
         cptedModulationText.textContent = regimeLabel;
       } else {
@@ -2202,15 +2220,14 @@
         cptedDbCard.classList.remove('is-alert');
         cptedSnrCard.classList.remove('is-alert');
 
-        cptedDominantFreq.textContent = 'Nessuna portante';
-        cptedDominantSub.textContent = 'Spettro privo di picchi stretti';
+        cptedDominantFreq.textContent = 'Nessuno';
+        cptedDominantSub.textContent = 'Nessun suono fisso isolato';
         cptedDominantDb.textContent = '— dBFS';
-        cptedDominantSpl.textContent = 'Stima SPL: — dB';
+        cptedDominantSpl.textContent = 'Volume stimato: — dB';
         cptedDominantSnr.textContent = '— dB';
-        cptedModulationText.textContent = 'Regime: Quiete';
+        cptedModulationText.textContent = 'Andamento: Quiete';
       }
 
-      // Aggiornamento telemetria delle 5 sotto-bande specifiche
       CPTED_SUBBANDS.forEach(band => {
         const bStart = Math.max(2, Math.floor(band.min / hzPerBin));
         const bEnd = Math.min(binCount - 3, Math.ceil(band.max / hzPerBin));
@@ -2266,7 +2283,7 @@
         barEl.style.width = `${pct}%`;
         barEl.style.backgroundColor = detectedInBand ? '#ef4444' : '#00f0ff';
 
-        tagEl.textContent = detectedInBand ? 'PORTANTE' : 'QUIETE';
+        tagEl.textContent = detectedInBand ? 'RILEVATO' : 'QUIETE';
         tagEl.classList.toggle('active-detect', detectedInBand);
       });
     }
@@ -2290,7 +2307,7 @@
       lastCptedFrameTime = currentTime;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const targetCssPxPerSec = 140; // Scorrimento bilanciato per ispezione stabile delle portanti
+      const targetCssPxPerSec = 140;
       cptedScrollAcc += targetCssPxPerSec * dpr * dt;
       const stepX = Math.floor(cptedScrollAcc);
       if (stepX < 1) return;
@@ -2341,9 +2358,9 @@
 
         if (!isHoveringCpted) {
           if (liveDetectedFreq !== null) {
-            cptedReadout.textContent = `Portante rilevata a ${Math.round(liveDetectedFreq)} Hz`;
+            cptedReadout.textContent = `Segnale fisso rilevato a ${Math.round(liveDetectedFreq)} Hz`;
           } else {
-            cptedReadout.textContent = `Scansione attiva (${(cptedAudioCtx.sampleRate / 1000).toFixed(1)} kHz)`;
+            cptedReadout.textContent = 'Controllo attivo — Nessun segnale fisso';
           }
         }
       }
@@ -2353,11 +2370,11 @@
       if (rxAnalyser || rxAudioCtx) stopRx();
 
       cptedReadout.classList.remove('error-msg');
-      cptedReadout.textContent = 'Attivazione microfono ad alta frequenza...';
+      cptedReadout.textContent = 'Connessione al microfono...';
 
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) {
-        showCptedError('Web Audio API non supportata da questo browser.');
+        showCptedError('Il browser non supporta l’acquisizione audio.');
         return;
       }
 
@@ -2369,13 +2386,13 @@
           cptedAudioCtx = new AudioCtx();
           if (cptedAudioCtx.state === 'suspended') await cptedAudioCtx.resume();
         } catch (e) {
-          showCptedError('Impossibile avviare il motore audio: ' + e.message);
+          showCptedError('Impossibile avviare il microfono: ' + e.message);
           return;
         }
       }
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showCptedError('Microfono bloccato: apri la pagina su HTTPS o localhost.');
+        showCptedError('Microfono bloccato: apri la pagina tramite connessione sicura HTTPS.');
         cptedAudioCtx.close().catch(() => {});
         cptedAudioCtx = null;
         return;
@@ -2397,7 +2414,7 @@
 
         const source = cptedAudioCtx.createMediaStreamSource(cptedStream);
         cptedAnalyser = cptedAudioCtx.createAnalyser();
-        cptedAnalyser.fftSize = 16384; // Massima risoluzione spettrale (~2.93 Hz/bin a 48 kHz)
+        cptedAnalyser.fftSize = 16384;
         cptedAnalyser.smoothingTimeConstant = 0;
 
         const silentGain = cptedAudioCtx.createGain();
@@ -2409,18 +2426,18 @@
 
         const sr = cptedAudioCtx.sampleRate;
         const binRes = (sr / cptedAnalyser.fftSize).toFixed(2);
-        cptedHardwareRate.textContent = `${(sr / 1000).toFixed(1)} kHz (FFT 16384)`;
-        cptedBinRes.textContent = `Risoluzione: ${binRes} Hz / banda`;
+        cptedHardwareRate.textContent = `${(sr / 1000).toFixed(1)} kHz (Alta)`;
+        cptedBinRes.textContent = `Passo analisi: ${binRes} Hz`;
 
         cptedFreqData = new Float32Array(cptedAnalyser.frequencyBinCount);
         cptedFrozen = false;
         lastCptedFrameTime = performance.now();
         cptedScrollAcc = 0;
         cptedFreezeBtn.classList.remove('active-state');
-        cptedFreezeBtn.textContent = 'Congela';
-        cptedToggleBtn.textContent = 'Ferma scansione CPTED';
+        cptedFreezeBtn.textContent = 'Metti in pausa';
+        cptedToggleBtn.textContent = 'Ferma controllo';
         cptedToggleBtn.classList.add('is-stop');
-        cptedReadout.textContent = `Scansione CPTED attiva (${sr} Hz)`;
+        cptedReadout.textContent = 'Controllo attivo';
         updateGlobalStatus();
 
         cptedRenderLoop(lastCptedFrameTime);
@@ -2430,7 +2447,7 @@
           cptedAudioCtx = null;
         }
         cptedAnalyser = null;
-        showCptedError(`Permesso negato o microfono assente (${err.name || err.message})`);
+        showCptedError('Permesso microfono negato o dispositivo non trovato');
       }
     }
 
@@ -2442,10 +2459,10 @@
       cptedAnalyser = null;
       cptedAudioCtx = null;
       liveDetectedFreq = null;
-      cptedToggleBtn.textContent = 'Avvia scansione CPTED';
+      cptedToggleBtn.textContent = 'Avvia controllo';
       cptedToggleBtn.classList.remove('is-stop');
       cptedReadout.classList.remove('error-msg');
-      cptedReadout.textContent = 'Scansione CPTED in pausa';
+      cptedReadout.textContent = 'Controllo fermo';
       drawCptedGrid(null, null);
       updateGlobalStatus();
     }
@@ -2459,8 +2476,8 @@
       if (!cptedAnalyser) return;
       cptedFrozen = !cptedFrozen;
       cptedFreezeBtn.classList.toggle('active-state', cptedFrozen);
-      cptedFreezeBtn.textContent = cptedFrozen ? 'Riprendi' : 'Congela';
-      cptedReadout.textContent = cptedFrozen ? 'Fotogramma CPTED congelato' : 'Scansione CPTED attiva';
+      cptedFreezeBtn.textContent = cptedFrozen ? 'Riprendi' : 'Metti in pausa';
+      cptedReadout.textContent = cptedFrozen ? 'Immagine in pausa' : 'Controllo attivo';
       updateGlobalStatus();
     });
 
@@ -2483,7 +2500,7 @@
       const splOffset = parseFloat(cptedSplOffsetInput.value) || 105;
       const estSpl = db + splOffset;
 
-      cptedReadout.textContent = `${Math.round(freq)} Hz (${(freq / 1000).toFixed(2)} kHz) | ${db.toFixed(1)} dBFS (~${estSpl.toFixed(1)} dB SPL)`;
+      cptedReadout.textContent = `${Math.round(freq)} Hz (${(freq / 1000).toFixed(2)} kHz) • Volume stimato: ~${estSpl.toFixed(1)} dB`;
       drawCptedGrid(cptedHoverPt, liveDetectedFreq);
     }
 
